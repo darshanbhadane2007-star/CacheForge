@@ -1,269 +1,341 @@
-# ⚡ CacheForge
+# CacheForge
 
-> **A beginner-friendly, in-memory LRU cache built for a college Data Structures course.**
-> Frontend: HTML + CSS + JavaScript · Backend: C++ with cpp-httplib
+**An interactive LRU cache visualizer powered by a C++17 backend and a browser-based dashboard.**
 
----
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=c%2B%2B)](https://en.cppreference.com/w/cpp/17)
+[![Frontend](https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E.svg?logo=javascript&logoColor=222)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## What CacheForge Does
-
-CacheForge lets you interact with a **Least Recently Used (LRU) cache** through a web browser.
-You can add, retrieve, update, and delete string key-value pairs. When the cache is full and you add a new entry, the entry that was used *least recently* is automatically removed to make room.
-
-All data lives **in memory only** — it disappears when you stop the server. This is intentional; for a learning project there is no database, login system, or cloud service.
+CacheForge demonstrates how a **Least Recently Used (LRU) cache** works by pairing a doubly linked list with a hash map. A C++ REST API exposes the cache operations, while a live dashboard makes cache order, hits, misses, and evictions easy to observe.
 
 ---
 
-## How the LRU Algorithm Works
+## Contents
 
-### A tiny example (capacity = 3)
+- [Overview](#overview)
+- [Features](#features)
+- [How the LRU cache works](#how-the-lru-cache-works)
+- [Architecture](#architecture)
+- [Technology stack](#technology-stack)
+- [Repository structure](#repository-structure)
+- [Getting started](#getting-started)
+- [Running the unit tests](#running-the-unit-tests)
+- [REST API reference](#rest-api-reference)
+- [Complexity analysis](#complexity-analysis)
+- [Design notes and limitations](#design-notes-and-limitations)
+- [License](#license)
 
-```
-Step 1: Add A        → [A]
-Step 2: Add B        → [B, A]          (B is newest → front)
-Step 3: Add C        → [C, B, A]       (full)
-Step 4: Get A        → [A, C, B]       (A moved to front — recently used!)
-Step 5: Add D        → [D, A, C]  ← B was evicted (it was at the back = LRU)
-```
+## Overview
 
-The key insight: **getting or updating an entry "refreshes" it**, so it won't be the next one evicted.
+An LRU cache has a fixed capacity. When it is full and a new key is inserted, the cache removes the entry that has not been accessed for the longest time.
 
-### Why use two data structures?
+CacheForge lets you work with that policy through a browser dashboard. You can insert or update key-value pairs, retrieve values, delete entries, clear the cache, and watch the most-recently-used (MRU) to least-recently-used (LRU) order change after each operation.
 
-| Structure | Role | Why |
+The cache is **in-memory only**. Its contents are cleared when the backend process stops.
+
+## Features
+
+- **Interactive LRU sequence** — view entries in MRU-to-LRU order.
+- **Insert and update** — add a key or update an existing value.
+- **Lookup with hit/miss feedback** — a successful lookup promotes the entry to MRU.
+- **Automatic eviction** — inserting into a full cache removes the LRU entry.
+- **Delete and clear** — remove an individual key or empty the cache.
+- **Live cache metrics** — view current size, configured capacity, and the next eviction candidate when the cache is full.
+- **Activity stream** — follow successful operations, misses, and evictions in the dashboard.
+- **HTTP API** — interact with the same cache independently of the dashboard.
+- **Unit tests** — 32 assertions across 13 test functions cover core operations and edge cases.
+
+## How the LRU cache works
+
+CacheForge maintains two structures:
+
+| Data structure | Responsibility |
+|---|---|
+| <code>std::list&lt;Entry&gt;</code> | Stores entries from MRU at the front to LRU at the back. |
+| <code>std::unordered_map&lt;std::string, iterator&gt;</code> | Maps each key to its corresponding list node for average constant-time lookup. |
+
+The hash map finds an entry; the list maintains its recency. The list iterator lets the implementation move an accessed node to the front with <code>std::list::splice</code>, without searching the list again.
+
+### Example: capacity of 3
+
+| Operation | Cache order (MRU → LRU) | Result |
 |---|---|---|
-| `std::list<Entry>` (doubly linked list) | Keeps entries in MRU → LRU order | Moving a node to front is O(1) with an iterator |
-| `std::unordered_map<key, iterator>` (hash table) | Maps each key to its list node | Finding the node by key is O(1) instead of O(n) |
+| Insert A | A | A is most recently used. |
+| Insert B | B → A | B becomes MRU. |
+| Insert C | C → B → A | Cache reaches capacity. |
+| Get A | A → C → B | A moves to MRU. |
+| Insert D | D → A → C | B is evicted because it is now LRU. |
 
-Together: every operation (get, put, delete) runs in **O(1) average time**.
+An update to an existing key also moves that entry to MRU, but does not cause an eviction.
 
----
+## Architecture
 
-## Project File Map
+The frontend sends HTTP requests to the C++ server. The server invokes the <code>LRUCache</code> class and returns the updated cache state as JSON.
 
-```
+~~~mermaid
+flowchart LR
+    U[Browser user] --> UI[Dashboard<br/>HTML · CSS · JavaScript]
+    UI -->|HTTP / JSON| API[C++ HTTP server<br/>cpp-httplib]
+    API --> CACHE[LRUCache]
+    CACHE --> LIST[Doubly linked list<br/>MRU → LRU]
+    CACHE --> MAP[Hash map<br/>key → list iterator]
+    API -->|JSON response| UI
+~~~
+
+The dashboard checks the backend health endpoint every four seconds and displays the connection state.
+
+## Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Cache engine | C++17, <code>std::list</code>, <code>std::unordered_map</code> |
+| HTTP server | [cpp-httplib](https://github.com/yhirose/cpp-httplib), vendored at <code>backend/include/httplib.h</code> |
+| Frontend | HTML5, CSS3, vanilla JavaScript, Fetch API |
+| Testing | Standalone C++ test executable; no test framework required |
+| Build | <code>g++</code> and Bash script (<code>run.sh</code>) |
+
+## Repository structure
+
+~~~text
 CacheForge/
-├── frontend/
-│   ├── index.html   ← The single-page dashboard (open this in your browser)
-│   ├── style.css    ← Glassmorphism dark theme, animations
-│   └── app.js       ← All browser logic; talks to the C++ server via fetch()
-│
 ├── backend/
 │   ├── include/
-│   │   └── httplib.h        ← cpp-httplib single-header HTTP library
+│   │   └── httplib.h           # HTTP server library
 │   ├── src/
-│   │   ├── lru_cache.h      ← Core LRU cache class (data structures live here)
-│   │   └── server.cpp       ← HTTP server; connects the cache to the frontend
+│   │   ├── lru_cache.h         # LRU cache implementation
+│   │   └── server.cpp          # REST API and server entry point
 │   └── tests/
-│       └── test_cache.cpp   ← 32 unit tests for the cache logic
-│
-├── build_and_run.sh  ← One command: build + start server (Linux/macOS)
-├── run_tests.sh      ← One command: build + run tests
-└── README.md         ← This file
-```
+│       └── test_cache.cpp      # Unit tests
+├── frontend/
+│   ├── index.html              # Dashboard structure
+│   ├── style.css               # Dashboard styling and animations
+│   └── app.js                  # API integration and UI behaviour
+├── run.sh                      # Build and start the backend
+├── README.md
+└── LICENSE
+~~~
 
----
+## Getting started
 
-## How the Frontend Talks to the C++ Backend
+### Prerequisites
 
-```
-Browser (index.html + app.js)
-        |
-        |  HTTP requests (fetch API)
-        |  e.g. POST /api/cache  {"key":"name","value":"Alice"}
-        v
-C++ server (httplib.h on port 8080)
-        |
-        |  calls LRUCache methods
-        v
-LRUCache (lru_cache.h — list + unordered_map)
-        |
-        |  returns JSON response
-        v
-Browser updates the UI
-```
+- A C++17-compatible compiler (<code>g++</code> recommended).
+- A modern web browser.
+- A terminal. Bash is required to use <code>run.sh</code>.
+- On Windows, use MinGW-w64/MSYS2 or another environment that provides <code>g++</code>.
 
-The frontend polls `/api/health` every 4 seconds and shows an "offline" banner if the server is unreachable.
+Check that the compiler is available:
 
----
+~~~bash
+g++ --version
+~~~
 
-## API Routes
+### Linux and macOS
 
-| Method | URL | What it does |
+Run these commands from the repository root.
+
+1. Build and start the backend:
+
+~~~bash
+chmod +x run.sh
+./run.sh 4 8080
+~~~
+
+The arguments are cache capacity and server port. The command above starts a cache with a capacity of four entries on port <code>8080</code>.
+
+2. Open the frontend in your browser. In a second terminal, from the repository root, run:
+
+~~~bash
+# Linux
+xdg-open frontend/index.html
+
+# macOS
+open frontend/index.html
+~~~
+
+You can also open <code>frontend/index.html</code> directly from your file manager.
+
+### Windows
+
+Open PowerShell in the repository root. The following commands compile the backend and start it with a capacity of four entries on port <code>8080</code>:
+
+~~~powershell
+g++ -std=c++17 -O2 -Ibackend/include backend/src/server.cpp -o backend/src/server.exe
+.\backend\src\server.exe 4 8080
+~~~
+
+Keep the server terminal running. Open a second PowerShell window in the repository root and launch the dashboard:
+
+~~~powershell
+Start-Process (Resolve-Path ".\frontend\index.html").Path
+~~~
+
+### Configuration
+
+The server accepts two optional command-line arguments:
+
+~~~text
+server [capacity] [port]
+~~~
+
+For example, <code>server 10 9090</code> starts a cache with capacity 10 on port 9090.
+
+The dashboard currently calls <code>http://localhost:8080/api</code>. If you start the backend on a different port, update the <code>API</code> constant near the top of <code>frontend/app.js</code> to use the same port.
+
+## Running the unit tests
+
+The test suite is a standalone C++ program and does not require an external testing framework.
+
+**Linux and macOS** — from the repository root:
+
+~~~bash
+g++ -std=c++17 -O2 backend/tests/test_cache.cpp -o /tmp/cacheforge-tests
+/tmp/cacheforge-tests
+~~~
+
+**Windows PowerShell** — from the repository root:
+
+~~~powershell
+g++ -std=c++17 -O2 backend/tests/test_cache.cpp -o backend/tests/test_cache.exe
+.\backend\tests\test_cache.exe
+~~~
+
+The suite contains 32 checks in 13 test functions. It covers insertion, retrieval, hits and misses, updates, recency changes, capacity-based eviction, deletion, clearing, empty keys and values, and capacity edge cases. A successful run ends with:
+
+~~~text
+=== Results: 32 passed, 0 failed ===
+~~~
+
+## REST API reference
+
+**Base URL:** <code>http://localhost:8080/api</code>
+
+All request and response bodies use JSON. The API accepts string keys and values.
+
+| Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Returns `{"status":"ok"}` — used to check if server is up |
-| `GET` | `/api/cache` | Returns all entries (MRU→LRU), size, capacity |
-| `POST` | `/api/cache` | Add or update an entry. Body: `{"key":"…","value":"…"}` |
-| `GET` | `/api/cache/<key>` | Get one entry; marks it most recently used. Returns `hit:true/false` |
-| `DELETE` | `/api/cache/<key>` | Remove one entry |
-| `DELETE` | `/api/cache` | Clear all entries |
+| <code>GET</code> | <code>/health</code> | Check whether the server is running. |
+| <code>GET</code> | <code>/cache</code> | Retrieve the full cache state in MRU-to-LRU order. |
+| <code>POST</code> | <code>/cache</code> | Insert a new entry or update an existing entry. |
+| <code>GET</code> | <code>/cache/{key}</code> | Retrieve one key and promote it to MRU when found. |
+| <code>DELETE</code> | <code>/cache/{key}</code> | Delete one entry. |
+| <code>DELETE</code> | <code>/cache</code> | Clear all entries. |
 
-All responses are JSON. Errors include an `"error"` field and a matching HTTP status code (400, 404, etc.).
+### Health check
 
----
+~~~http
+GET /api/health
+~~~
 
-## Getting `httplib.h`
+Example response:
 
-`httplib.h` is a **single header file** from [cpp-httplib](https://github.com/yhirose/cpp-httplib).
-It is already included in `backend/include/httplib.h` after setup.
+~~~json
+{
+  "status": "ok",
+  "server": "CacheForge"
+}
+~~~
 
-If you ever need to re-download it (e.g., for a fresh clone):
-```bash
-curl -fsSL https://raw.githubusercontent.com/yhirose/cpp-httplib/master/httplib.h \
-     -o backend/include/httplib.h
-```
+### Read the cache
 
-You do **not** need CMake. A single `g++` command is enough.
+~~~http
+GET /api/cache
+~~~
 
----
+Example response:
 
-## Build & Run (Linux)
+~~~json
+{
+  "capacity": 4,
+  "size": 2,
+  "evicted": null,
+  "entries": [
+    { "key": "user:2", "value": "Grace" },
+    { "key": "user:1", "value": "Ada" }
+  ]
+}
+~~~
 
-### Requirements
-- `g++` with C++17 support: `g++ --version` → should show GCC 7+ or Clang 7+
-- If not installed: `sudo apt install g++` (Ubuntu/Debian) or `sudo dnf install gcc-c++` (Fedora/RHEL)
+The <code>entries</code> array is ordered from MRU to LRU.
 
-### Option A — One script (recommended)
+### Insert or update an entry
 
-```bash
-# From the CacheForge/ folder:
-chmod +x build_and_run.sh    # only needed once
-./build_and_run.sh           # capacity=5 (default), port=8080
-./build_and_run.sh 10        # capacity=10, port=8080
-./build_and_run.sh 10 9090   # capacity=10, port=9090
-```
+~~~http
+POST /api/cache
+Content-Type: application/json
 
-### Option B — Manual commands
+{
+  "key": "user:3",
+  "value": "Linus"
+}
+~~~
 
-```bash
-# 1. Compile
-cd backend/src
-g++ -std=c++17 -O2 -I../include server.cpp -o server
+A new entry returns HTTP <code>201 Created</code>; updating an existing key returns HTTP <code>200 OK</code>. The JSON response includes the cache state and an <code>action</code> field (<code>inserted</code> or <code>updated</code>). When insertion causes an eviction, <code>evicted</code> contains the removed key.
 
-# 2. Run (from backend/src/)
-./server           # capacity=5, port=8080
-./server 10        # capacity=10
-./server 10 9090   # capacity=10, port=9090
-```
+### Retrieve an entry
 
-### Open the frontend
+~~~http
+GET /api/cache/user%3A3
+~~~
 
-After the server starts, **open `frontend/index.html` directly in your browser**:
-- Double-click `index.html` in your file manager, **or**
-- In a terminal: `xdg-open frontend/index.html`
+The response includes <code>hit</code> and <code>key</code>; it includes <code>value</code> when the key exists. A hit also updates the entry's recency. A missing key returns <code>hit: false</code>.
 
-> **Why no web server for the frontend?** The frontend is plain HTML/CSS/JS with no build step. It talks to the C++ backend directly via `fetch()`. The C++ server already handles CORS so this works fine.
+### Delete an entry or clear the cache
 
----
+~~~http
+DELETE /api/cache/user%3A3
+DELETE /api/cache
+~~~
 
-## How to Test Each Operation
+Deleting a key that does not exist returns HTTP <code>404</code>. Clearing the cache returns the empty cache state.
 
-After opening `frontend/index.html`:
+### Quick API checks with curl
 
-| Operation | How |
-|---|---|
-| **Add** | Fill in Key + Value → click "Save to Cache" |
-| **Retrieve (hit/miss)** | Fill Key in Retrieve form → "Lookup" |
-| **Update** | Add with the same key → value is overwritten, entry moves to MRU |
-| **Delete one** | Click "Delete" in the table row, or use the Delete form |
-| **Clear all** | Click "Clear All" |
-| **LRU eviction** | Fill cache to capacity, then add a new key — watch the LRU entry disappear |
-
-### Manual API test with curl
-
-```bash
-# Health
+~~~bash
 curl http://localhost:8080/api/health
 
-# Add
 curl -X POST http://localhost:8080/api/cache \
-     -H "Content-Type: application/json" \
-     -d '{"key":"name","value":"Alice"}'
+  -H "Content-Type: application/json" \
+  -d '{"key":"language","value":"C++"}'
 
-# Get (marks as recently used)
-curl http://localhost:8080/api/cache/name
+curl http://localhost:8080/api/cache
 
-# Delete
-curl -X DELETE http://localhost:8080/api/cache/name
+curl http://localhost:8080/api/cache/language
 
-# Clear all
+curl -X DELETE http://localhost:8080/api/cache/language
+
 curl -X DELETE http://localhost:8080/api/cache
-```
+~~~
 
----
+## Complexity analysis
 
-## Running the Tests
+The core operations use the hash map for lookup and the doubly linked list for recency management.
 
-```bash
-chmod +x run_tests.sh   # only needed once
-./run_tests.sh
-```
+| Operation | Average time complexity | Reason |
+|---|---:|---|
+| <code>get(key)</code> | <code>O(1)</code> | Hash-map lookup followed by list splice. |
+| <code>put(key, value)</code> | <code>O(1)</code> | Hash-map lookup, list insertion/update, and optional removal at the tail. |
+| <code>erase(key)</code> | <code>O(1)</code> | Hash-map lookup followed by list-node removal. |
+| <code>contains(key)</code> | <code>O(1)</code> | Hash-map lookup. |
+| <code>clear()</code> | <code>O(n)</code> | Removes all stored entries. |
+| Space | <code>O(n)</code> | Stores at most <code>n</code> entries, where <code>n</code> is the configured capacity. |
 
-Or manually:
-```bash
-cd backend/tests
-g++ -std=c++17 -O2 -I../src test_cache.cpp -o test_cache
-./test_cache
-```
+Hash-table operations are average-case <code>O(1)</code>; their worst-case behaviour can be higher if many keys collide.
 
-**Actual results (verified):** 32 tests run, **32 passed, 0 failed**.
+## Design notes and limitations
 
-Tests cover:
-- Insert and retrieve
-- Cache hit and miss
-- Updating an existing key (no extra eviction)
-- LRU order changes after `get`
-- Correct eviction at capacity (LRU entry, not MRU)
-- LRU reordering before eviction
-- Delete (found and not-found)
-- Clear
-- Empty key → throws exception
-- Empty value → allowed
-- Capacity of 1 (edge case)
-- Capacity ≤ 0 → throws exception
+CacheForge is an educational demonstration of an in-memory data structure and a small HTTP integration layer. It is not intended to be deployed as a production cache service.
 
----
+- **Volatile storage:** all entries are lost when the server stops.
+- **No authentication or TLS:** the API does not implement user authentication or encrypted transport.
+- **Network binding:** the server listens on <code>0.0.0.0</code>; run it only in a trusted environment and do not expose it directly to the public internet.
+- **CORS:** the backend allows cross-origin requests to support opening the frontend directly as a local file. This is not a production security policy.
+- **Concurrency:** the cache implementation does not add its own locking around shared state. It is not designed for concurrent production workloads.
+- **JSON scope:** the backend uses a small hand-written parser for the flat string fields used by this project, not a general-purpose JSON parser.
+- **Fixed frontend API URL:** the browser client is configured for <code>localhost:8080</code> unless its <code>API</code> constant is changed.
 
-## Key Data-Structure Concepts & Time Complexity
+Potential extensions include persistence, expiry/TTL, synchronization for concurrent access, configurable frontend API settings, and load/performance benchmarks.
 
-| Operation | Time Complexity | Why |
-|---|---|---|
-| `get(key)` | O(1) avg | Hash map finds iterator; list splice is O(1) |
-| `put(key, value)` | O(1) avg | Hash map lookup + list front insert + possible back evict |
-| `erase(key)` | O(1) avg | Hash map erase + list erase via iterator |
-| `clear()` | O(n) | Must clear every node |
-| Space | O(capacity) | We store at most `capacity` entries |
+## License
 
-**Why not use just a `std::map` (sorted)?** It gives O(log n) operations and doesn't track access order.
-
-**Why not use just a `std::vector`?** Finding by key is O(n) scan; removing/reordering is O(n) shift.
-
-**The combination** of `unordered_map` + `list` gives O(1) for all core cache operations — this is the classic LRU implementation taught in systems and algorithms courses.
-
----
-
-## What Is and Is Not Implemented
-
-###  Implemented
-- LRU eviction (hash table + doubly linked list)
-- Full CRUD API (add, get, update, delete, clear)
-- MRU→LRU ordering display
-- Eviction indicator ("next to be evicted")
-- Hit/miss reporting
-- Input validation (empty key, bad capacity, etc.)
-- 32 unit tests
-- Activity log
-- CORS support (open as a file:// page)
-
-###  Future Work (not implemented — clearly out of scope for this project)
-- **TTL / expiry:** Entries could auto-expire after a timeout
-- **Thread safety:** Multiple users simultaneously would require mutex locks
-- **Persistence:** Saving cache to disk so it survives server restart
-- **Byte-based capacity:** Limit by memory size, not entry count
-- **Distributed caching:** Sharing cache across multiple servers
-- **Benchmarks / performance tests:** Measuring throughput under load
-- **Authentication:** No login system exists; anyone with the port can use the cache
-
----
-
-*CacheForge — VIT SEM 3 Data Structures Course Project*
+This project is distributed under the MIT License. See [LICENSE](LICENSE) for details.
