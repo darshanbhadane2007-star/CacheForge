@@ -1,0 +1,580 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "MID   SEMESTER ASSESMENT SEM-1-  2026-27",
+    "elements": [
+      {
+        "id": "sh/7qp4be9c",
+        "kind": "shape",
+        "name": "Freeform 4",
+        "position": {
+          "left": 12.36,
+          "top": 27.32,
+          "width": 75.81,
+          "height": 1052.68
+        }
+      },
+      {
+        "id": "sh/65g3298r",
+        "kind": "shape",
+        "name": "TextBox 5",
+        "position": {
+          "left": 12.36,
+          "top": -4.86,
+          "width": 75.81,
+          "height": 1084.86
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/wn6dc7eh",
+        "kind": "shape",
+        "name": "Freeform 10",
+        "position": {
+          "left": 1585.67,
+          "top": -45.97,
+          "width": 260.09,
+          "height": 286.19
+        }
+      },
+      {
+        "id": "sh/3qxwn2x8",
+        "kind": "textbox",
+        "name": "TextBox 17",
+        "text": "MID   SEMESTER ASSESMENT SEM-1-  2026-27",
+        "position": {
+          "left": 162.48,
+          "top": 25.17,
+          "width": 1683.28,
+          "height": 51.16
+        },
+        "style": {
+          "fontSize": 36,
+          "typeface": "Canva Sans Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/sfqdkrep",
+        "kind": "textbox",
+        "name": "TextBox 18",
+        "text": "Major  Project Title :-",
+        "position": {
+          "left": 394.1,
+          "top": 133.92,
+          "width": 1215.87,
+          "height": 48.47
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Canva Sans Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/dgzetcfa",
+        "kind": "textbox",
+        "name": "TextBox 19",
+        "text": "DIV :- CSE(AI)-B",
+        "position": {
+          "left": 176.91,
+          "top": 368.6,
+          "width": 304.96,
+          "height": 54.73
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Lato",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/1cvuxc7e",
+        "kind": "textbox",
+        "name": "TextBox 20",
+        "text": "Major Project _Group:-",
+        "position": {
+          "left": 642.19,
+          "top": 368.6,
+          "width": 317.81,
+          "height": 108.13
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Lato",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/0bmd476t",
+        "kind": "textbox",
+        "name": "TextBox 21",
+        "text": "Day -",
+        "position": {
+          "left": 1095.21,
+          "top": 368.6,
+          "width": 279.39,
+          "height": 51.59
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Lato",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zadcv2p8",
+        "kind": "textbox",
+        "name": "TextBox 22",
+        "text": "Date -",
+        "position": {
+          "left": 1452.6,
+          "top": 368.6,
+          "width": 365.7,
+          "height": 51.59
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Lato",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/e94v2hon",
+        "kind": "textbox",
+        "name": "TextBox 23",
+        "text": "Presented by :-",
+        "position": {
+          "left": 192.5,
+          "top": 510.63,
+          "width": 289.38,
+          "height": 54.73
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Lato Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/90ve1w7q",
+        "kind": "textbox",
+        "name": "TextBox 24",
+        "text": "Project Guide :-",
+        "position": {
+          "left": 1407.54,
+          "top": 510.63,
+          "width": 298.94,
+          "height": 54.73
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Lato Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/ozmd8r65",
+        "kind": "textbox",
+        "name": "TextBox 25",
+        "text": "DEPARTMENT OF COMPUTER SCIENCE ENGINEERING (ARTIFICIAL INTELLIGENCE )",
+        "position": {
+          "left": 138.78,
+          "top": 688.73,
+          "width": 1781.84,
+          "height": 118.48
+        },
+        "style": {
+          "fontSize": 44.88,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/nydczmpk",
+        "kind": "textbox",
+        "name": "TextBox 26",
+        "text": "VISHWAKARMA INSTITUTE OF TECHNOLOGY,PUNE",
+        "position": {
+          "left": 454.79,
+          "top": 835.77,
+          "width": 1166.13,
+          "height": 119.43
+        },
+        "style": {
+          "fontSize": 46.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/p4bu5s76",
+        "kind": "shape",
+        "name": "AutoShape 10",
+        "position": {
+          "left": 88.17,
+          "top": 1032.59,
+          "width": 1618.3,
+          "height": 0
+        }
+      },
+      {
+        "id": "sh/432dwn6l",
+        "kind": "shape",
+        "name": "Freeform 18",
+        "position": {
+          "left": 1719.33,
+          "top": 993.43,
+          "width": 96.5,
+          "height": 78.31
+        }
+      },
+      {
+        "id": "sh/uxgjq907",
+        "kind": "shape",
+        "name": "AutoShape 11",
+        "position": {
+          "left": 1815.84,
+          "top": 311.36,
+          "width": 2.46,
+          "height": 664.6
+        }
+      },
+      {
+        "id": "sh/vyp0je1s",
+        "kind": "shape",
+        "name": "AutoShape 16",
+        "position": {
+          "left": 162.48,
+          "top": 76.33,
+          "width": 94.88,
+          "height": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "Overview",
+    "elements": [
+      {
+        "id": "sh/b29kza94",
+        "kind": "shape",
+        "name": "Freeform 4",
+        "position": {
+          "left": 0,
+          "top": 0,
+          "width": 108,
+          "height": 1080
+        }
+      },
+      {
+        "id": "sh/a10jqpsj",
+        "kind": "shape",
+        "name": "TextBox 5",
+        "position": {
+          "left": 24,
+          "top": 126.69,
+          "width": 84,
+          "height": 953.31
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x4r21kru",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "\n",
+        "position": {
+          "left": 180.9,
+          "top": 299.22,
+          "width": 1302.74,
+          "height": 110.24
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/r65knqtk",
+        "kind": "shape",
+        "name": "Freeform 8",
+        "position": {
+          "left": 0,
+          "top": 972,
+          "width": 108,
+          "height": 108
+        }
+      },
+      {
+        "id": "sh/q5wjelsz",
+        "kind": "shape",
+        "name": "TextBox 9",
+        "position": {
+          "left": 0,
+          "top": 949.22,
+          "width": 108,
+          "height": 130.78
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ove9o7yd",
+        "kind": "shape",
+        "name": "AutoShape 10",
+        "position": {
+          "left": 180.9,
+          "top": 974,
+          "width": 1520.17,
+          "height": 0
+        }
+      },
+      {
+        "id": "sh/9wnqhczy",
+        "kind": "shape",
+        "name": "AutoShape 11",
+        "position": {
+          "left": 1810,
+          "top": 317.49,
+          "width": 0,
+          "height": 555.77
+        }
+      },
+      {
+        "id": "sh/ahwrqhgj",
+        "kind": "shape",
+        "name": "AutoShape 16",
+        "position": {
+          "left": 180.9,
+          "top": 258.31,
+          "width": 94.88,
+          "height": 0
+        }
+      },
+      {
+        "id": "sh/bip8jmho",
+        "kind": "textbox",
+        "name": "TextBox 17",
+        "text": "Overview",
+        "position": {
+          "left": 180.9,
+          "top": 94.53,
+          "width": 982.1,
+          "height": 125.43
+        },
+        "style": {
+          "fontSize": 80,
+          "typeface": "Open Sans Extra Bold",
+          "color": "#051D40",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/cnupgny5",
+        "kind": "shape",
+        "name": "Freeform 18",
+        "position": {
+          "left": 1761.53,
+          "top": 910.6,
+          "width": 96.5,
+          "height": 78.31
+        }
+      },
+      {
+        "id": "sh/mtwrmxg7",
+        "kind": "textbox",
+        "name": "Rectangle 11",
+        "text": "Introduction\nMotivation\nLiterature Survey\nResearch Gap\nObjective \nDesign- System Architecture\nTech Stack\nReferences\nConclusion",
+        "position": {
+          "left": 480,
+          "top": 232.22,
+          "width": 960,
+          "height": 554.97
+        },
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "Open Sans Extra Bold",
+          "color": "#051D40",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/xk7qlczu",
+        "kind": "shape",
+        "name": "Freeform 10",
+        "position": {
+          "left": 1571.03,
+          "top": 0,
+          "width": 260.09,
+          "height": 219.96
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "Literature Survey",
+    "elements": [
+      {
+        "id": "sh/obq90bml",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "\n",
+        "position": {
+          "left": 180.9,
+          "top": 299.22,
+          "width": 1302.74,
+          "height": 110.24
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/n2l4fq98",
+        "kind": "shape",
+        "name": "AutoShape 10",
+        "position": {
+          "left": 32,
+          "top": 1044,
+          "width": 1616,
+          "height": 8
+        }
+      },
+      {
+        "id": "sh/i9w3u58v",
+        "kind": "shape",
+        "name": "Freeform 10",
+        "position": {
+          "left": 1571.03,
+          "top": 0,
+          "width": 260.09,
+          "height": 140
+        }
+      },
+      {
+        "id": "sh/f29gbyx0",
+        "kind": "shape",
+        "name": "Freeform 4",
+        "position": {
+          "left": 0,
+          "top": 80.74,
+          "width": 72,
+          "height": 1080
+        }
+      },
+      {
+        "id": "sh/03ix43e5",
+        "kind": "shape",
+        "name": "TextBox 5",
+        "position": {
+          "left": 0,
+          "top": -51.55,
+          "width": 72,
+          "height": 1212.29
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/cza94vmx",
+        "kind": "textbox",
+        "name": "Rectangle 1",
+        "text": "Literature Survey",
+        "position": {
+          "left": 563.75,
+          "top": 0,
+          "width": 551.53,
+          "height": 92.06
+        },
+        "style": {
+          "fontSize": 64,
+          "typeface": "Akzidenz-Grotesk Heavy",
+          "color": "#0E2F5F",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "tb/6t0bih4f",
+        "kind": "table",
+        "name": "Content Placeholder 4",
+        "text": "Sr.No\tAuthor & Year\tTitle of Paper\tPublisher\tTechniques used\tFindings\tResearch gap\n1\t\t\t\t\t\t\n2\t\t\t\t\t\t",
+        "position": {
+          "left": 108,
+          "top": 185.98,
+          "width": 1723.12,
+          "height": 796.92
+        }
+      },
+      {
+        "id": "sh/6d0fytg3",
+        "kind": "shape",
+        "name": "AutoShape 16",
+        "position": {
+          "left": 86.02,
+          "top": 60,
+          "width": 94.88,
+          "height": 0
+        }
+      }
+    ]
+  }
+]

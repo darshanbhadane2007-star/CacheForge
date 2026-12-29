@@ -1,0 +1,1642 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "DATA STRUCTURES COURSE PROJECT  ·  VIT",
+    "elements": [
+      {
+        "id": "sh/547294r6",
+        "kind": "shape",
+        "name": "Rectangle 1",
+        "position": {
+          "left": 0,
+          "top": 0,
+          "width": 1279.97,
+          "height": 7.68
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "im/pgr2tcf2",
+        "kind": "image",
+        "name": "Picture 2",
+        "position": {
+          "left": 96,
+          "top": 172.8,
+          "width": 115.2,
+          "height": 115.2
+        }
+      },
+      {
+        "id": "sh/7qp4be9c",
+        "kind": "textbox",
+        "name": "TextBox 3",
+        "text": "DATA STRUCTURES COURSE PROJECT  ·  VIT",
+        "position": {
+          "left": 96,
+          "top": 312,
+          "width": 960,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 16,
+          "typeface": "Liberation Sans",
+          "color": "#60A5FA",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/65g3298r",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge",
+        "position": {
+          "left": 96,
+          "top": 350.4,
+          "width": 960,
+          "height": 96
+        },
+        "style": {
+          "fontSize": 74.67,
+          "typeface": "Liberation Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ts7md4r2",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "An interactive, in-memory Least Recently Used (LRU) cache built with C++17.",
+        "position": {
+          "left": 96,
+          "top": 456,
+          "width": 1008,
+          "height": 48
+        },
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Liberation Sans",
+          "color": "#CBD5E1",
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "02  /  PROBLEM STATEMENT",
+    "elements": [
+      {
+        "id": "sh/9072xkry",
+        "kind": "textbox",
+        "name": "TextBox 1",
+        "text": "02  /  PROBLEM STATEMENT",
+        "position": {
+          "left": 81.6,
+          "top": 48,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ozy1ofad",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "Why Simple Structures Fall Short",
+        "position": {
+          "left": 81.6,
+          "top": 76.8,
+          "width": 1104,
+          "height": 52.8
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/b29kza94",
+        "kind": "shape",
+        "name": "Rectangle 3",
+        "position": {
+          "left": 81.6,
+          "top": 139.2,
+          "width": 1116.48,
+          "height": 1.44
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/a10jqpsj",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge  ·  LRU Cache",
+        "position": {
+          "left": 81.6,
+          "top": 676.8,
+          "width": 480,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x4r21kru",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "2 / 8",
+        "position": {
+          "left": 1094.4,
+          "top": 676.8,
+          "width": 103.68,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/w3i1sfa9",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "A good cache must find keys fast AND know which item is oldest. Single structures cannot do both:",
+        "position": {
+          "left": 81.6,
+          "top": 172.8,
+          "width": 1113.6,
+          "height": 48
+        },
+        "style": {
+          "fontSize": 22.67,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "tb/ul0325cz",
+        "kind": "table",
+        "name": "Table 7",
+        "text": "Data Structure\tLookup Speed\tEvict Oldest\tTracks Order?\nArray / Vector\tO(n)  Slow\tO(n)  Slow\tManual\nDoubly Linked List\tO(n)  Slow\tO(1)  Fast\tYes\nHash Map Only\tO(1)  Fast\tN/A\tNo\nLRU Cache (Ours)\tO(1)  Fast\tO(1)  Fast\tAutomatic",
+        "position": {
+          "left": 81.6,
+          "top": 244.8,
+          "width": 1116.48,
+          "height": 364.8
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "03  /  SOLUTION",
+    "elements": [
+      {
+        "id": "sh/cza94vmx",
+        "kind": "textbox",
+        "name": "TextBox 1",
+        "text": "03  /  SOLUTION",
+        "position": {
+          "left": 81.6,
+          "top": 48,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/d0jax03i",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "Combine a Hash Map + Doubly Linked List",
+        "position": {
+          "left": 81.6,
+          "top": 76.8,
+          "width": 1104,
+          "height": 52.8
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/298ryl4v",
+        "kind": "shape",
+        "name": "Rectangle 3",
+        "position": {
+          "left": 81.6,
+          "top": 139.2,
+          "width": 1116.48,
+          "height": 1.44
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/3ah8rqlg",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge  ·  LRU Cache",
+        "position": {
+          "left": 81.6,
+          "top": 676.8,
+          "width": 480,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/obq90bml",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "3 / 8",
+        "position": {
+          "left": 1094.4,
+          "top": 676.8,
+          "width": 103.68,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/pcjqtg36",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Each structure solves what the other lacks:",
+        "position": {
+          "left": 81.6,
+          "top": 216,
+          "width": 412.8,
+          "height": 134.4
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/m5cra54z",
+        "kind": "shape",
+        "name": "Rectangle 7",
+        "position": {
+          "left": 81.6,
+          "top": 350.4,
+          "width": 6.72,
+          "height": 124.8
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/n6ls3alk",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Hash Map  →  O(1) instant key lookup",
+        "position": {
+          "left": 105.6,
+          "top": 350.4,
+          "width": 384,
+          "height": 57.6
+        },
+        "style": {
+          "fontSize": 20,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/n2l4fq98",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "Linked List  →  O(1) recency ordering",
+        "position": {
+          "left": 105.6,
+          "top": 417.6,
+          "width": 384,
+          "height": 57.6
+        },
+        "style": {
+          "fontSize": 20,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "im/5cn6p0v2",
+        "kind": "image",
+        "name": "Picture 10",
+        "position": {
+          "left": 523.2,
+          "top": 192,
+          "width": 672,
+          "height": 364.8
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 3,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "04  /  ARCHITECTURE",
+    "elements": [
+      {
+        "id": "sh/1cj2d8b6",
+        "kind": "textbox",
+        "name": "TextBox 1",
+        "text": "04  /  ARCHITECTURE",
+        "position": {
+          "left": 81.6,
+          "top": 48,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0ba143al",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "Simple Client–Server Design",
+        "position": {
+          "left": 81.6,
+          "top": 76.8,
+          "width": 1104,
+          "height": 52.8
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/rm1k7yt4",
+        "kind": "shape",
+        "name": "Rectangle 3",
+        "position": {
+          "left": 81.6,
+          "top": 139.2,
+          "width": 1116.48,
+          "height": 1.44
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ql8jytsj",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge  ·  LRU Cache",
+        "position": {
+          "left": 81.6,
+          "top": 676.8,
+          "width": 480,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/doj29oba",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "4 / 8",
+        "position": {
+          "left": 1094.4,
+          "top": 676.8,
+          "width": 103.68,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "im/d43u50jy",
+        "kind": "image",
+        "name": "Picture 6",
+        "position": {
+          "left": 81.6,
+          "top": 187.2,
+          "width": 1116.48,
+          "height": 259.87
+        }
+      },
+      {
+        "id": "sh/3ihk3et8",
+        "kind": "shape",
+        "name": "Rectangle 7",
+        "position": {
+          "left": 81.6,
+          "top": 499.2,
+          "width": 316.8,
+          "height": 1.92
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ih8ju9sn",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "6 REST Endpoints",
+        "position": {
+          "left": 81.6,
+          "top": 516.48,
+          "width": 316.8,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 21.33,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/kbm987y5",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "GET, POST & DELETE over JSON",
+        "position": {
+          "left": 81.6,
+          "top": 554.88,
+          "width": 316.8,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 17.33,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/5cva1cfq",
+        "kind": "shape",
+        "name": "Rectangle 10",
+        "position": {
+          "left": 465.6,
+          "top": 499.2,
+          "width": 316.8,
+          "height": 1.92
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/i94r6xgz",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "100% In-Memory",
+        "position": {
+          "left": 465.6,
+          "top": 516.48,
+          "width": 316.8,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 21.33,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/jadsz2xk",
+        "kind": "textbox",
+        "name": "TextBox 12",
+        "text": "No database or heavy setup",
+        "position": {
+          "left": 465.6,
+          "top": 554.88,
+          "width": 316.8,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 17.33,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/w72947yt",
+        "kind": "shape",
+        "name": "Rectangle 13",
+        "position": {
+          "left": 849.6,
+          "top": 499.2,
+          "width": 316.8,
+          "height": 1.92
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x8vaxsfe",
+        "kind": "textbox",
+        "name": "TextBox 14",
+        "text": "32 Unit Tests",
+        "position": {
+          "left": 849.6,
+          "top": 516.48,
+          "width": 316.8,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 21.33,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/a5kr2xg3",
+        "kind": "textbox",
+        "name": "TextBox 15",
+        "text": "All edge cases verified in C++",
+        "position": {
+          "left": 849.6,
+          "top": 554.88,
+          "width": 316.8,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 17.33,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 4,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "05  /  CORE LOGIC",
+    "elements": [
+      {
+        "id": "sh/dgbulwnm",
+        "kind": "textbox",
+        "name": "TextBox 1",
+        "text": "05  /  CORE LOGIC",
+        "position": {
+          "left": 81.6,
+          "top": 48,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/cf2tcr61",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "How O(1) Pointer Rewiring Works",
+        "position": {
+          "left": 81.6,
+          "top": 76.8,
+          "width": 1104,
+          "height": 52.8
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/z2tcnm5s",
+        "kind": "shape",
+        "name": "Rectangle 3",
+        "position": {
+          "left": 81.6,
+          "top": 139.2,
+          "width": 1116.48,
+          "height": 1.44
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/yhkbe1o7",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge  ·  LRU Cache",
+        "position": {
+          "left": 81.6,
+          "top": 676.8,
+          "width": 480,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/l4bupwny",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "5 / 8",
+        "position": {
+          "left": 1094.4,
+          "top": 676.8,
+          "width": 103.68,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "im/h8juxg7q",
+        "kind": "image",
+        "name": "Picture 6",
+        "position": {
+          "left": 72,
+          "top": 177.6,
+          "width": 643.2,
+          "height": 409.31
+        }
+      },
+      {
+        "id": "sh/n6dcr65o",
+        "kind": "shape",
+        "name": "Rectangle 7",
+        "position": {
+          "left": 753.6,
+          "top": 211.2,
+          "width": 5.76,
+          "height": 86.4
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/m5kbi1oj",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "1. Lookup (GET)",
+        "position": {
+          "left": 777.6,
+          "top": 206.4,
+          "width": 422.4,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 21.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/w32dkbuh",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "Hash map gives the exact node iterator. list_.splice() moves it to the front in O(1).",
+        "position": {
+          "left": 777.6,
+          "top": 242.88,
+          "width": 422.4,
+          "height": 67.2
+        },
+        "style": {
+          "fontSize": 18,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x4vedgvm",
+        "kind": "shape",
+        "name": "Rectangle 10",
+        "position": {
+          "left": 753.6,
+          "top": 350.4,
+          "width": 5.76,
+          "height": 86.4
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ahkvi1cb",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "2. Insert (PUT)",
+        "position": {
+          "left": 777.6,
+          "top": 345.6,
+          "width": 422.4,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 21.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/v2twb6dw",
+        "kind": "textbox",
+        "name": "TextBox 12",
+        "text": "New items are pushed to the MRU front and saved in the hash map.",
+        "position": {
+          "left": 777.6,
+          "top": 382.08,
+          "width": 422.4,
+          "height": 67.2
+        },
+        "style": {
+          "fontSize": 18,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/k7mxovud",
+        "kind": "shape",
+        "name": "Rectangle 13",
+        "position": {
+          "left": 753.6,
+          "top": 489.6,
+          "width": 5.76,
+          "height": 86.4
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/58vehgvy",
+        "kind": "textbox",
+        "name": "TextBox 14",
+        "text": "3. Evict When Full",
+        "position": {
+          "left": 777.6,
+          "top": 484.8,
+          "width": 422.4,
+          "height": 33.6
+        },
+        "style": {
+          "fontSize": 21.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/i54fmlc7",
+        "kind": "textbox",
+        "name": "TextBox 15",
+        "text": "The tail node (list_.back()) is popped and removed from the map in O(1).",
+        "position": {
+          "left": 777.6,
+          "top": 521.28,
+          "width": 422.4,
+          "height": 67.2
+        },
+        "style": {
+          "fontSize": 18,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 5,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "06  /  LIVE DEMO",
+    "elements": [
+      {
+        "id": "sh/yhg7epsj",
+        "kind": "textbox",
+        "name": "TextBox 1",
+        "text": "06  /  LIVE DEMO",
+        "position": {
+          "left": 81.6,
+          "top": 48,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/zi98nu94",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "CacheForge Running in the Browser",
+        "position": {
+          "left": 81.6,
+          "top": 76.8,
+          "width": 1104,
+          "height": 52.8
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/87ipkzal",
+        "kind": "shape",
+        "name": "Rectangle 3",
+        "position": {
+          "left": 81.6,
+          "top": 139.2,
+          "width": 1116.48,
+          "height": 1.44
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/98rqt4r6",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge  ·  LRU Cache",
+        "position": {
+          "left": 81.6,
+          "top": 676.8,
+          "width": 480,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ml07i9sv",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "6 / 8",
+        "position": {
+          "left": 1094.4,
+          "top": 676.8,
+          "width": 103.68,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/7m98ru9g",
+        "kind": "shape",
+        "name": "Rectangle 6",
+        "position": {
+          "left": 79.68,
+          "top": 166.08,
+          "width": 867.84,
+          "height": 483.84
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "im/lwn2dc3m",
+        "kind": "image",
+        "name": "Picture 7",
+        "position": {
+          "left": 81.6,
+          "top": 168,
+          "width": 864,
+          "height": 540
+        }
+      },
+      {
+        "id": "sh/pc76hkr2",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "1",
+        "position": {
+          "left": 974.4,
+          "top": 211.2,
+          "width": 38.4,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 29.33,
+          "typeface": "Liberation Sans",
+          "color": "#059669",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/h4bupgn6",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "MRU → LRU Bar",
+        "position": {
+          "left": 1017.6,
+          "top": 215.04,
+          "width": 192,
+          "height": 30.72
+        },
+        "style": {
+          "fontSize": 19.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/w32twb6l",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "Shows live node order",
+        "position": {
+          "left": 1017.6,
+          "top": 249.6,
+          "width": 192,
+          "height": 43.2
+        },
+        "style": {
+          "fontSize": 16.67,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/v2tcn650",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "2",
+        "position": {
+          "left": 974.4,
+          "top": 350.4,
+          "width": 38.4,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 29.33,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/u1kbu1ov",
+        "kind": "textbox",
+        "name": "TextBox 12",
+        "text": "Capacity (4 / 4)",
+        "position": {
+          "left": 1017.6,
+          "top": 354.24,
+          "width": 192,
+          "height": 30.72
+        },
+        "style": {
+          "fontSize": 19.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/5svutgni",
+        "kind": "textbox",
+        "name": "TextBox 13",
+        "text": "Flags next eviction",
+        "position": {
+          "left": 1017.6,
+          "top": 388.8,
+          "width": 192,
+          "height": 43.2
+        },
+        "style": {
+          "fontSize": 16.67,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/47mt0b6x",
+        "kind": "textbox",
+        "name": "TextBox 14",
+        "text": "3",
+        "position": {
+          "left": 974.4,
+          "top": 489.6,
+          "width": 38.4,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 29.33,
+          "typeface": "Liberation Sans",
+          "color": "#C2410C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/j6dcr65c",
+        "kind": "textbox",
+        "name": "TextBox 15",
+        "text": "Live Controls",
+        "position": {
+          "left": 1017.6,
+          "top": 493.44,
+          "width": 192,
+          "height": 30.72
+        },
+        "style": {
+          "fontSize": 19.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/i54bylor",
+        "kind": "textbox",
+        "name": "TextBox 16",
+        "text": "Add, Lookup & Evict",
+        "position": {
+          "left": 1017.6,
+          "top": 528,
+          "width": 192,
+          "height": 43.2
+        },
+        "style": {
+          "fontSize": 16.67,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "07  /  FUTURE SCOPE",
+    "elements": [
+      {
+        "id": "sh/cb2tkvap",
+        "kind": "textbox",
+        "name": "TextBox 1",
+        "text": "07  /  FUTURE SCOPE",
+        "position": {
+          "left": 81.6,
+          "top": 48,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "Liberation Sans",
+          "color": "#1D4ED8",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/dcbud0ra",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "Where CacheForge Can Grow Next",
+        "position": {
+          "left": 81.6,
+          "top": 76.8,
+          "width": 1104,
+          "height": 52.8
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "Liberation Sans",
+          "color": "#111827",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ydkbm5sv",
+        "kind": "shape",
+        "name": "Rectangle 3",
+        "position": {
+          "left": 81.6,
+          "top": 139.2,
+          "width": 1116.48,
+          "height": 1.44
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/zedcfa9g",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "CacheForge  ·  LRU Cache",
+        "position": {
+          "left": 81.6,
+          "top": 676.8,
+          "width": 480,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/kzmdova1",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "7 / 8",
+        "position": {
+          "left": 1094.4,
+          "top": 676.8,
+          "width": 103.68,
+          "height": 24
+        },
+        "style": {
+          "fontSize": 12.67,
+          "typeface": "Liberation Sans",
+          "color": "#6B7280",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/l0vuh0rm",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "The core LRUCache class is isolated in one header, making it easy to extend:",
+        "position": {
+          "left": 81.6,
+          "top": 196.8,
+          "width": 1104,
+          "height": 48
+        },
+        "style": {
+          "fontSize": 22.67,
+          "typeface": "Liberation Sans",
+          "color": "#475569",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "im/rul4vapk",
+        "kind": "image",
+        "name": "Picture 7",
+        "position": {
+          "left": 91.2,
+          "top": 302.4,
+          "width": 1094.4,
+          "height": 230.4
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 7,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "title": "08  /  CONCLUSION",
+    "elements": [
+      {
+        "id": "sh/18byd4zy",
+        "kind": "shape",
+        "name": "Rectangle 1",
+        "position": {
+          "left": 0,
+          "top": 0,
+          "width": 1279.97,
+          "height": 7.68
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/g72x4zyd",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "08  /  CONCLUSION",
+        "position": {
+          "left": 96,
+          "top": 129.6,
+          "width": 480,
+          "height": 28.8
+        },
+        "style": {
+          "fontSize": 15.33,
+          "typeface": "Liberation Sans",
+          "color": "#34D399",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ri9g7uhw",
+        "kind": "textbox",
+        "name": "TextBox 3",
+        "text": "Simple Theory. Real-Time Visuals.",
+        "position": {
+          "left": 96,
+          "top": 168,
+          "width": 1008,
+          "height": 76.8
+        },
+        "style": {
+          "fontSize": 56,
+          "typeface": "Liberation Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/6h0fypgb",
+        "kind": "shape",
+        "name": "Rectangle 4",
+        "position": {
+          "left": 96,
+          "top": 302.4,
+          "width": 5.76,
+          "height": 59.52
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/tkby9kzm",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "O(1) Speed",
+        "position": {
+          "left": 122.88,
+          "top": 297.6,
+          "width": 960,
+          "height": 30.72
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Liberation Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/sjix0zy1",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Hash Map + Doubly Linked List gives constant-time get, put, and eviction.",
+        "position": {
+          "left": 122.88,
+          "top": 332.16,
+          "width": 960,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 18.67,
+          "typeface": "Liberation Sans",
+          "color": "#CBD5E1",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/je9g3ahk",
+        "kind": "shape",
+        "name": "Rectangle 7",
+        "position": {
+          "left": 96,
+          "top": 398.4,
+          "width": 5.76,
+          "height": 59.52
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/id0fu50z",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "32 / 32 Tests Pass",
+        "position": {
+          "left": 122.88,
+          "top": 393.6,
+          "width": 960,
+          "height": 30.72
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Liberation Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/o7ydoret",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "All edge cases and eviction sequences are verified.",
+        "position": {
+          "left": 122.88,
+          "top": 428.16,
+          "width": 960,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 18.67,
+          "typeface": "Liberation Sans",
+          "color": "#CBD5E1",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/98rehwve",
+        "kind": "shape",
+        "name": "Rectangle 10",
+        "position": {
+          "left": 96,
+          "top": 494.4,
+          "width": 5.76,
+          "height": 59.52
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#FFFFFF",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/m5gvmhwn",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "Zero Bloat",
+        "position": {
+          "left": 122.88,
+          "top": 489.6,
+          "width": 960,
+          "height": 30.72
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Liberation Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/n6pwfmd8",
+        "kind": "textbox",
+        "name": "TextBox 12",
+        "text": "Pure C++17 + Vanilla Web UI — easy to read and demonstrate.",
+        "position": {
+          "left": 122.88,
+          "top": 524.16,
+          "width": 960,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 18.67,
+          "typeface": "Liberation Sans",
+          "color": "#CBD5E1",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0jydkreh",
+        "kind": "textbox",
+        "name": "TextBox 13",
+        "text": "Thank You  ·  Questions?",
+        "position": {
+          "left": 96,
+          "top": 619.2,
+          "width": 672,
+          "height": 38.4
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Liberation Sans",
+          "color": "#60A5FA",
+          "bold": true,
+          "alignment": "left"
+        }
+      }
+    ]
+  }
+]

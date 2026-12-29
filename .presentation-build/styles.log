@@ -1,0 +1,90 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+SLIDE 1 background {}
+{"name":"Rectangle 1","text":"","pos":{"left":0,"top":0,"width":1279.9679790026248,"height":7.680000000000001},"fill":{},"line":{}}
+{"name":"TextBox 3","text":"DATA STRUCTURES COURSE PROJECT  ·  VIT","pos":{"left":96,"top":312,"width":960,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":16,"typeface":"Liberation Sans"}
+{"name":"TextBox 4","text":"CacheForge","pos":{"left":96,"top":350.40000000000003,"width":960,"height":96},"fill":{},"line":{},"color":{},"fontSize":74.66666666666667,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"An interactive, in-memory Least Recently Used (LRU) cache built with C++17.","pos":{"left":96,"top":456,"width":1008,"height":48},"fill":{},"line":{},"color":{},"fontSize":26.666666666666668,"typeface":"Liberation Sans"}
+SLIDE 2 background {}
+{"name":"TextBox 1","text":"02  /  PROBLEM STATEMENT","pos":{"left":81.60000000000001,"top":48,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":14,"typeface":"Liberation Sans"}
+{"name":"TextBox 2","text":"Why Simple Structures Fall Short","pos":{"left":81.60000000000001,"top":76.8,"width":1104,"height":52.800000000000004},"fill":{},"line":{},"color":{},"fontSize":37.333333333333336,"typeface":"Liberation Sans"}
+{"name":"Rectangle 3","text":"","pos":{"left":81.60000000000001,"top":139.20000000000002,"width":1116.48,"height":1.44},"fill":{},"line":{}}
+{"name":"TextBox 4","text":"CacheForge  ·  LRU Cache","pos":{"left":81.60000000000001,"top":676.8000000000001,"width":480,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"2 / 8","pos":{"left":1094.4,"top":676.8000000000001,"width":103.68,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 6","text":"A good cache must find keys fast AND know which item is oldest. Single structures cannot do both:","pos":{"left":81.60000000000001,"top":172.8,"width":1113.6000000000001,"height":48},"fill":{},"line":{},"color":{},"fontSize":22.666666666666668,"typeface":"Liberation Sans"}
+SLIDE 3 background {}
+{"name":"TextBox 1","text":"03  /  SOLUTION","pos":{"left":81.60000000000001,"top":48,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":14,"typeface":"Liberation Sans"}
+{"name":"TextBox 2","text":"Combine a Hash Map + Doubly Linked List","pos":{"left":81.60000000000001,"top":76.8,"width":1104,"height":52.800000000000004},"fill":{},"line":{},"color":{},"fontSize":37.333333333333336,"typeface":"Liberation Sans"}
+{"name":"Rectangle 3","text":"","pos":{"left":81.60000000000001,"top":139.20000000000002,"width":1116.48,"height":1.44},"fill":{},"line":{}}
+{"name":"TextBox 4","text":"CacheForge  ·  LRU Cache","pos":{"left":81.60000000000001,"top":676.8000000000001,"width":480,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"3 / 8","pos":{"left":1094.4,"top":676.8000000000001,"width":103.68,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 6","text":"Each structure solves what the other lacks:","pos":{"left":81.60000000000001,"top":216,"width":412.8,"height":134.4},"fill":{},"line":{},"color":{},"fontSize":32,"typeface":"Liberation Sans"}
+{"name":"Rectangle 7","text":"","pos":{"left":81.60000000000001,"top":350.40000000000003,"width":6.720000000000001,"height":124.80000000000001},"fill":{},"line":{}}
+{"name":"TextBox 8","text":"Hash Map  →  O(1) instant key lookup","pos":{"left":105.60000000000001,"top":350.40000000000003,"width":384,"height":57.6},"fill":{},"line":{},"color":{},"fontSize":20,"typeface":"Liberation Sans"}
+{"name":"TextBox 9","text":"Linked List  →  O(1) recency ordering","pos":{"left":105.60000000000001,"top":417.5998950131234,"width":384,"height":57.6},"fill":{},"line":{},"color":{},"fontSize":20,"typeface":"Liberation Sans"}
+SLIDE 4 background {}
+{"name":"TextBox 1","text":"04  /  ARCHITECTURE","pos":{"left":81.60000000000001,"top":48,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":14,"typeface":"Liberation Sans"}
+{"name":"TextBox 2","text":"Simple Client–Server Design","pos":{"left":81.60000000000001,"top":76.8,"width":1104,"height":52.800000000000004},"fill":{},"line":{},"color":{},"fontSize":37.333333333333336,"typeface":"Liberation Sans"}
+{"name":"Rectangle 3","text":"","pos":{"left":81.60000000000001,"top":139.20000000000002,"width":1116.48,"height":1.44},"fill":{},"line":{}}
+{"name":"TextBox 4","text":"CacheForge  ·  LRU Cache","pos":{"left":81.60000000000001,"top":676.8000000000001,"width":480,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"4 / 8","pos":{"left":1094.4,"top":676.8000000000001,"width":103.68,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"Rectangle 7","text":"","pos":{"left":81.60000000000001,"top":499.20000000000005,"width":316.8,"height":1.9200000000000002},"fill":{},"line":{}}
+{"name":"TextBox 8","text":"6 REST Endpoints","pos":{"left":81.60000000000001,"top":516.48,"width":316.8,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":21.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 9","text":"GET, POST & DELETE over JSON","pos":{"left":81.60000000000001,"top":554.88,"width":316.8,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":17.333333333333332,"typeface":"Liberation Sans"}
+{"name":"Rectangle 10","text":"","pos":{"left":465.6,"top":499.20000000000005,"width":316.8,"height":1.9200000000000002},"fill":{},"line":{}}
+{"name":"TextBox 11","text":"100% In-Memory","pos":{"left":465.6,"top":516.48,"width":316.8,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":21.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 12","text":"No database or heavy setup","pos":{"left":465.6,"top":554.88,"width":316.8,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":17.333333333333332,"typeface":"Liberation Sans"}
+{"name":"Rectangle 13","text":"","pos":{"left":849.6,"top":499.20000000000005,"width":316.8,"height":1.9200000000000002},"fill":{},"line":{}}
+{"name":"TextBox 14","text":"32 Unit Tests","pos":{"left":849.6,"top":516.48,"width":316.8,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":21.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 15","text":"All edge cases verified in C++","pos":{"left":849.6,"top":554.88,"width":316.8,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":17.333333333333332,"typeface":"Liberation Sans"}
+SLIDE 5 background {}
+{"name":"TextBox 1","text":"05  /  CORE LOGIC","pos":{"left":81.60000000000001,"top":48,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":14,"typeface":"Liberation Sans"}
+{"name":"TextBox 2","text":"How O(1) Pointer Rewiring Works","pos":{"left":81.60000000000001,"top":76.8,"width":1104,"height":52.800000000000004},"fill":{},"line":{},"color":{},"fontSize":37.333333333333336,"typeface":"Liberation Sans"}
+{"name":"Rectangle 3","text":"","pos":{"left":81.60000000000001,"top":139.20000000000002,"width":1116.48,"height":1.44},"fill":{},"line":{}}
+{"name":"TextBox 4","text":"CacheForge  ·  LRU Cache","pos":{"left":81.60000000000001,"top":676.8000000000001,"width":480,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"5 / 8","pos":{"left":1094.4,"top":676.8000000000001,"width":103.68,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"Rectangle 7","text":"","pos":{"left":753.6,"top":211.19989501312338,"width":5.76,"height":86.4},"fill":{},"line":{}}
+{"name":"TextBox 8","text":"1. Lookup (GET)","pos":{"left":777.6,"top":206.4,"width":422.40000000000003,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":21.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 9","text":"Hash map gives the exact node iterator. list_.splice() moves it to the front in O(1).","pos":{"left":777.6,"top":242.88,"width":422.40000000000003,"height":67.2},"fill":{},"line":{},"color":{},"fontSize":18,"typeface":"Liberation Sans"}
+{"name":"Rectangle 10","text":"","pos":{"left":753.6,"top":350.3998950131234,"width":5.76,"height":86.4},"fill":{},"line":{}}
+{"name":"TextBox 11","text":"2. Insert (PUT)","pos":{"left":777.6,"top":345.5998950131234,"width":422.40000000000003,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":21.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 12","text":"New items are pushed to the MRU front and saved in the hash map.","pos":{"left":777.6,"top":382.07989501312335,"width":422.40000000000003,"height":67.2},"fill":{},"line":{},"color":{},"fontSize":18,"typeface":"Liberation Sans"}
+{"name":"Rectangle 13","text":"","pos":{"left":753.6,"top":489.6,"width":5.76,"height":86.4},"fill":{},"line":{}}
+{"name":"TextBox 14","text":"3. Evict When Full","pos":{"left":777.6,"top":484.8,"width":422.40000000000003,"height":33.6},"fill":{},"line":{},"color":{},"fontSize":21.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 15","text":"The tail node (list_.back()) is popped and removed from the map in O(1).","pos":{"left":777.6,"top":521.28,"width":422.40000000000003,"height":67.2},"fill":{},"line":{},"color":{},"fontSize":18,"typeface":"Liberation Sans"}
+SLIDE 6 background {}
+{"name":"TextBox 1","text":"06  /  LIVE DEMO","pos":{"left":81.60000000000001,"top":48,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":14,"typeface":"Liberation Sans"}
+{"name":"TextBox 2","text":"CacheForge Running in the Browser","pos":{"left":81.60000000000001,"top":76.8,"width":1104,"height":52.800000000000004},"fill":{},"line":{},"color":{},"fontSize":37.333333333333336,"typeface":"Liberation Sans"}
+{"name":"Rectangle 3","text":"","pos":{"left":81.60000000000001,"top":139.20000000000002,"width":1116.48,"height":1.44},"fill":{},"line":{}}
+{"name":"TextBox 4","text":"CacheForge  ·  LRU Cache","pos":{"left":81.60000000000001,"top":676.8000000000001,"width":480,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"6 / 8","pos":{"left":1094.4,"top":676.8000000000001,"width":103.68,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"Rectangle 6","text":"","pos":{"left":79.68,"top":166.08,"width":867.8398950131234,"height":483.84000000000003},"fill":{},"line":{}}
+{"name":"TextBox 8","text":"1","pos":{"left":974.4000000000001,"top":211.20000000000002,"width":38.4,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":29.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 9","text":"MRU → LRU Bar","pos":{"left":1017.6,"top":215.04000000000002,"width":192,"height":30.720000000000002},"fill":{},"line":{},"color":{},"fontSize":19.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 10","text":"Shows live node order","pos":{"left":1017.6,"top":249.60000000000002,"width":192,"height":43.2},"fill":{},"line":{},"color":{},"fontSize":16.666666666666668,"typeface":"Liberation Sans"}
+{"name":"TextBox 11","text":"2","pos":{"left":974.4000000000001,"top":350.40000000000003,"width":38.4,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":29.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 12","text":"Capacity (4 / 4)","pos":{"left":1017.6,"top":354.24,"width":192,"height":30.720000000000002},"fill":{},"line":{},"color":{},"fontSize":19.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 13","text":"Flags next eviction","pos":{"left":1017.6,"top":388.8,"width":192,"height":43.2},"fill":{},"line":{},"color":{},"fontSize":16.666666666666668,"typeface":"Liberation Sans"}
+{"name":"TextBox 14","text":"3","pos":{"left":974.4000000000001,"top":489.6,"width":38.4,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":29.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 15","text":"Live Controls","pos":{"left":1017.6,"top":493.44,"width":192,"height":30.720000000000002},"fill":{},"line":{},"color":{},"fontSize":19.333333333333332,"typeface":"Liberation Sans"}
+{"name":"TextBox 16","text":"Add, Lookup & Evict","pos":{"left":1017.6,"top":528,"width":192,"height":43.2},"fill":{},"line":{},"color":{},"fontSize":16.666666666666668,"typeface":"Liberation Sans"}
+SLIDE 7 background {}
+{"name":"TextBox 1","text":"07  /  FUTURE SCOPE","pos":{"left":81.60000000000001,"top":48,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":14,"typeface":"Liberation Sans"}
+{"name":"TextBox 2","text":"Where CacheForge Can Grow Next","pos":{"left":81.60000000000001,"top":76.8,"width":1104,"height":52.800000000000004},"fill":{},"line":{},"color":{},"fontSize":37.333333333333336,"typeface":"Liberation Sans"}
+{"name":"Rectangle 3","text":"","pos":{"left":81.60000000000001,"top":139.20000000000002,"width":1116.48,"height":1.44},"fill":{},"line":{}}
+{"name":"TextBox 4","text":"CacheForge  ·  LRU Cache","pos":{"left":81.60000000000001,"top":676.8000000000001,"width":480,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 5","text":"7 / 8","pos":{"left":1094.4,"top":676.8000000000001,"width":103.68,"height":24},"fill":{},"line":{},"color":{},"fontSize":12.666666666666666,"typeface":"Liberation Sans"}
+{"name":"TextBox 6","text":"The core LRUCache class is isolated in one header, making it easy to extend:","pos":{"left":81.60000000000001,"top":196.79989501312338,"width":1104,"height":48},"fill":{},"line":{},"color":{},"fontSize":22.666666666666668,"typeface":"Liberation Sans"}
+SLIDE 8 background {}
+{"name":"Rectangle 1","text":"","pos":{"left":0,"top":0,"width":1279.9679790026248,"height":7.680000000000001},"fill":{},"line":{}}
+{"name":"TextBox 2","text":"08  /  CONCLUSION","pos":{"left":96,"top":129.6,"width":480,"height":28.8},"fill":{},"line":{},"color":{},"fontSize":15.333333333333334,"typeface":"Liberation Sans"}
+{"name":"TextBox 3","text":"Simple Theory. Real-Time Visuals.","pos":{"left":96,"top":168,"width":1008,"height":76.8},"fill":{},"line":{},"color":{},"fontSize":56,"typeface":"Liberation Sans"}
+{"name":"Rectangle 4","text":"","pos":{"left":96,"top":302.40000000000003,"width":5.76,"height":59.52},"fill":{},"line":{}}
+{"name":"TextBox 5","text":"O(1) Speed","pos":{"left":122.88000000000001,"top":297.6,"width":960,"height":30.720000000000002},"fill":{},"line":{},"color":{},"fontSize":24,"typeface":"Liberation Sans"}
+{"name":"TextBox 6","text":"Hash Map + Doubly Linked List gives constant-time get, put, and eviction.","pos":{"left":122.88000000000001,"top":332.16,"width":960,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":18.666666666666668,"typeface":"Liberation Sans"}
+{"name":"Rectangle 7","text":"","pos":{"left":96,"top":398.3998950131234,"width":5.76,"height":59.52},"fill":{},"line":{}}
+{"name":"TextBox 8","text":"32 / 32 Tests Pass","pos":{"left":122.88000000000001,"top":393.5998950131234,"width":960,"height":30.720000000000002},"fill":{},"line":{},"color":{},"fontSize":24,"typeface":"Liberation Sans"}
+{"name":"TextBox 9","text":"All edge cases and eviction sequences are verified.","pos":{"left":122.88000000000001,"top":428.16,"width":960,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":18.666666666666668,"typeface":"Liberation Sans"}
+{"name":"Rectangle 10","text":"","pos":{"left":96,"top":494.3998950131234,"width":5.76,"height":59.52},"fill":{},"line":{}}
+{"name":"TextBox 11","text":"Zero Bloat","pos":{"left":122.88000000000001,"top":489.6,"width":960,"height":30.720000000000002},"fill":{},"line":{},"color":{},"fontSize":24,"typeface":"Liberation Sans"}
+{"name":"TextBox 12","text":"Pure C++17 + Vanilla Web UI — easy to read and demonstrate.","pos":{"left":122.88000000000001,"top":524.16,"width":960,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":18.666666666666668,"typeface":"Liberation Sans"}
+{"name":"TextBox 13","text":"Thank You  ·  Questions?","pos":{"left":96,"top":619.2,"width":672,"height":38.4},"fill":{},"line":{},"color":{},"fontSize":24,"typeface":"Liberation Sans"}

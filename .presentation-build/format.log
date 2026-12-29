@@ -1,0 +1,61 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /home/ds/Projects/VIT/SEM3/DS/CP/CacheForge/.presentation-build/candidate.pptx.inspect.ndjson
+file:///home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/artifact_tool_utils.mjs:582
+  const error = new Error(`${message}${details ? `\n${details.slice(0, 8000)}` : ""}`, {
+                ^
+
+Error: Cannot verify font families in the supplied PPTX/PDF reference
+spawnSync /home/ds/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 EPERM
+{"font_families": ["Akzidenz-Grotesk Heavy", "Calibri", "Canva Sans Bold", "Lato", "Lato Bold", "Open Sans Extra Bold", "Times New Roman"], "native_rendering_verified": false, "normalized_font_families": ["akzidenz grotesk heavy", "calibri", "canva sans bold", "lato", "lato bold", "open sans extra bold", "times new roman"], "reference_type": "pptx"}
+    at processFailure (file:///home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/artifact_tool_utils.mjs:582:17)
+    at normalizePresentationFontPolicy (file:///home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/artifact_tool_utils.mjs:302:13)
+    at async finalizePresentation (file:///home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/artifact_tool_utils.mjs:994:22)
+    at async file:///home/ds/Projects/VIT/SEM3/DS/CP/CacheForge/.presentation-build/apply_template_format.mjs:159:16 {
+  code: 'PRESENTATION_VALIDATION_FAILED',
+  validator: 'reference-fonts',
+  exitCode: 0,
+  signal: null,
+  stdout: '{"font_families": ["Akzidenz-Grotesk Heavy", "Calibri", "Canva Sans Bold", "Lato", "Lato Bold", "Open Sans Extra Bold", "Times New Roman"], "native_rendering_verified": false, "normalized_font_families": ["akzidenz grotesk heavy", "calibri", "canva sans bold", "lato", "lato bold", "open sans extra bold", "times new roman"], "reference_type": "pptx"}\n',
+  stderr: '',
+  report: {
+    font_families: [
+      'Akzidenz-Grotesk Heavy',
+      'Calibri',
+      'Canva Sans Bold',
+      'Lato',
+      'Lato Bold',
+      'Open Sans Extra Bold',
+      'Times New Roman'
+    ],
+    native_rendering_verified: false,
+    normalized_font_families: [
+      'akzidenz grotesk heavy',
+      'calibri',
+      'canva sans bold',
+      'lato',
+      'lato bold',
+      'open sans extra bold',
+      'times new roman'
+    ],
+    reference_type: 'pptx'
+  },
+  [cause]: Error: spawnSync /home/ds/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 EPERM
+      at Object.spawnSync (node:internal/child_process:1191:20)
+      at spawnSync (node:child_process:929:24)
+      at normalizePresentationFontPolicy (file:///home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/artifact_tool_utils.mjs:297:21)
+      at async finalizePresentation (file:///home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/artifact_tool_utils.mjs:994:22)
+      at async file:///home/ds/Projects/VIT/SEM3/DS/CP/CacheForge/.presentation-build/apply_template_format.mjs:159:16 {
+    errno: -1,
+    code: 'EPERM',
+    syscall: 'spawnSync /home/ds/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',
+    path: '/home/ds/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',
+    spawnargs: [
+      '-B',
+      '/home/ds/.codex/plugins/cache/openai-primary-runtime/presentations/26.1208.11412/skills/presentations/container_tools/inspect_presentation_layout_geometry.py',
+      '/home/ds/Downloads/PPT-TEMPLATE1.pptx',
+      '--inspect-font-families'
+    ]
+  }
+}
+
+Node.js v24.22.3

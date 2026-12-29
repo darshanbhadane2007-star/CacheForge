@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CacheForge — LRU Cache Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Outer Ambient Stage -->
+  <div class="outer-stage">
+
+    <!-- Main Glass Dashboard Frame -->
+    <div class="dashboard-shell">
+
+      <!-- Internal Vibrant Refraction Blobs (Creates real frosted glass depth behind cards) -->
+      <div class="glass-refraction-layer" aria-hidden="true">
+        <div class="refract-blob blob-orange"></div>
+        <div class="refract-blob blob-amber"></div>
+        <div class="refract-blob blob-peach"></div>
+      </div>
+
+      <!-- ── Left Obsidian Icon Rail ──────────────────────────── -->
+      <aside class="sidebar">
+        <div class="brand-logo" title="CacheForge LRU Engine">
+          <i data-lucide="aperture"></i>
+        </div>
+
+        <nav class="nav-menu">
+          <button type="button" class="nav-item active" title="Dashboard Overview">
+            <i data-lucide="bar-chart-2"></i>
+          </button>
+          <button type="button" class="nav-item" onclick="document.getElementById('put-key').focus()" title="Insert Key">
+            <i data-lucide="plus-square"></i>
+          </button>
+          <button type="button" class="nav-item" onclick="document.getElementById('get-key').focus()" title="Lookup Key">
+            <i data-lucide="search"></i>
+          </button>
+          <button type="button" class="nav-item" onclick="document.getElementById('del-key').focus()" title="Delete Key">
+            <i data-lucide="trash-2"></i>
+          </button>
+          <button type="button" class="nav-item" id="btn-arch-modal" title="Data Structure Notes">
+            <i data-lucide="cpu"></i>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="btn-clear" class="nav-item danger-rail" title="Clear Entire Cache">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ── Main Frosted Workspace ────────────────────────────── -->
+      <main class="main-workspace">
+
+        <!-- Top Header Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <h1>CacheForge</h1>
+            <!-- Exact IDs preserved for app.js connection state updates -->
+            <div id="server-badge" class="badge badge-offline">● Server offline</div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="header-pill" onclick="document.getElementById('get-key').focus()">
+              <i data-lucide="search"></i>
+              <span>Quick lookup...</span>
+            </div>
+            <div class="complexity-chips">
+              <span class="chip">GET <b>O(1)</b></span>
+              <span class="chip">PUT <b>O(1)</b></span>
+              <span class="chip">DEL <b>O(1)</b></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Non-intrusive Glass Toast Banner when Server Disconnects -->
+        <div id="offline-banner" class="offline-banner hidden">
+          <i data-lucide="wifi-off"></i>
+          <span>Server disconnected at <code>http://localhost:8080</code> — run <code>./server</code> in <code>backend/src/</code> to reconnect.</span>
+        </div>
+
+        <!-- ── Top Bento Row ───────────────────────────────────── -->
+        <section class="bento-top">
+
+          <!-- Hero Frosted Glass Card (Matches Reference Top-Left Card) -->
+          <div class="glass-card hero-card">
+            <!-- Vibrant Orange Refraction Core Inside Hero Card (Matches Orange Jacket Glow) -->
+            <div class="hero-glow-core" aria-hidden="true"></div>
+
+            <div class="hero-header">
+              <div>
+                <span class="eyebrow">Doubly Linked List + Hash Map</span>
+                <h2>Live LRU Cache Sequence</h2>
+              </div>
+              <div class="legend-pills">
+                <span class="pill-mru">MRU Head</span>
+                <span class="pill-lru">LRU Tail</span>
+              </div>
+            </div>
+
+            <!-- Interactive LRU Node Chain -->
+            <div class="sequence-stage" id="sequence-stage">
+              <div id="lru-sequence" class="lru-sequence"></div>
+              <div id="cache-empty-msg" class="empty-placeholder">
+                <i data-lucide="layers"></i>
+                <span>Cache memory empty — insert a key to watch it jump into the chain</span>
+              </div>
+            </div>
+
+            <!-- Frosted Glass Metric Strip Floating Over Orange Glow (Exact Reference Match) -->
+            <div class="hero-metric-strip" id="stat-pill">
+              <div class="metric-cell">
+                <span class="m-val" id="stat-size">0</span>
+                <span class="m-lbl"><i class="dot mint"></i>Active Slots</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-val" id="stat-cap">0</span>
+                <span class="m-lbl"><i class="dot pink"></i>Max Capacity</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-val" id="evict-key">None</span>
+                <span class="m-lbl"><i class="dot gold"></i>Next Eviction</span>
+              </div>
+              <div id="evict-next" class="hidden"></div>
+            </div>
+          </div>
+
+          <!-- Right Stacked Frosted Glass Cards -->
+          <div class="right-stack">
+
+            <!-- Top-Right Glass Card: Put / Update -->
+            <div class="glass-card compact-card">
+              <div class="card-head">
+                <h3>Insert / Update</h3>
+                <span class="badge-soft">Jump to MRU</span>
+              </div>
+              <form id="form-put" class="compact-form" autocomplete="off">
+                <div class="dual-inputs">
+                  <input id="put-key" type="text" placeholder="Key (e.g. user_1)" required />
+                  <input id="put-val" type="text" placeholder="Value (e.g. Alice)" />
+                </div>
+                <button type="submit" class="btn-white-pill">
+                  <span>Save to Cache</span>
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- Bottom-Right Glass Card: Lookup & Evict -->
+            <div class="glass-card compact-card">
+              <div class="card-head">
+                <h3>Lookup & Evict</h3>
+                <div id="get-result" class="get-result hidden"></div>
+              </div>
+
+              <form id="form-get" class="mini-row-form" autocomplete="off">
+                <input id="get-key" type="text" placeholder="Lookup key..." required />
+                <button type="submit" class="btn-glass-pill">
+                  <i data-lucide="search"></i>
+                  <span>Get</span>
+                </button>
+              </form>
+
+              <form id="form-delete" class="mini-row-form" autocomplete="off">
+                <input id="del-key" type="text" placeholder="Delete key..." required />
+                <button type="submit" class="btn-danger-pill">
+                  <i data-lucide="trash-2"></i>
+                  <span>Evict</span>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── Bottom Bento Row: Frosted Table + Live Stream ──── -->
+        <section class="bento-bottom">
+
+          <!-- Bottom-Left Glass Panel: Cache Entries Table -->
+          <div class="glass-card table-card">
+            <div class="card-head">
+              <h3>Active Cache Entries</h3>
+              <span class="badge-soft">Row 1 = MRU</span>
+            </div>
+
+            <div class="table-scroll">
+              <table id="cache-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Key</th>
+                    <th>Value</th>
+                    <th>Recency</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cache-tbody"></tbody>
+              </table>
+              <div id="table-empty" class="empty-placeholder hidden">
+                <span>No active entries in hash map</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Glass Panel: Activity Feed -->
+          <div class="glass-card log-card">
+            <div class="card-head">
+              <h3>Live Operation Stream</h3>
+              <span class="pulse-tag">Real-time</span>
+            </div>
+            <ul id="activity-log" class="activity-list"></ul>
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Animated Dustbin Target -->
+  <div id="dustbin" class="dustbin-dock" aria-hidden="true">
+    <i data-lucide="trash-2"></i>
+  </div>
+
+  <!-- Architecture Info Modal -->
+  <div id="arch-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h3>CacheForge Architecture</h3>
+        <button type="button" id="close-arch-modal" class="btn-glass-pill">Close</button>
+      </div>
+      <p class="modal-text">
+        <strong>Hash Map:</strong> Maps every key directly to its doubly linked list node for <b>O(1)</b> lookup.<br><br>
+        <strong>Doubly Linked List:</strong> Tracks access recency in <b>O(1)</b> time. Hits jump to the front (MRU); capacity overflow evicts the tail (LRU) into the dustbin.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    /* ── Parabolic Flying-Packet Animation Engine ─────────────────── */
+    (function initMotionEngine() {
+      const dustbin = document.getElementById('dustbin');
+
+      function flyPacket(label, startEl, endEl, variant = 'gold', onArrive) {
+        if (!startEl || !endEl) return;
+        const sRect = startEl.getBoundingClientRect();
+        const eRect = endEl.getBoundingClientRect();
+
+        const startX = sRect.left + sRect.width / 2;
+        const startY = sRect.top + sRect.height / 2;
+        const endX   = eRect.left + eRect.width / 2;
+        const endY   = eRect.top + eRect.height / 2;
+
+        const packet = document.createElement('div');
+        packet.className = `flying-packet packet-${variant}`;
+        packet.textContent = label;
+        packet.style.left = `${startX}px`;
+        packet.style.top  = `${startY}px`;
+        document.body.appendChild(packet);
+
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+        const arcHeight = Math.min(-60, -Math.abs(deltaX) * 0.18);
+
+        const anim = packet.animate([
+          { transform: 'translate(-50%, -50%) scale(0.85)', opacity: 0.95 },
+          { transform: `translate(calc(-50% + ${deltaX * 0.5}px), calc(-50% + ${deltaY * 0.5 + arcHeight}px)) scale(1.15)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(calc(-50% + ${deltaX}px), calc(-50% + ${deltaY}px)) scale(0.75)`, opacity: 0.2 }
+        ], {
+          duration: 600,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        });
+
+        anim.onfinish = () => {
+          packet.remove();
+          if (typeof onArrive === 'function') onArrive();
+        };
+      }
+
+      // 1. PUT: Key + Value jumps from input box into LRU Sequence Chain
+      const formPut = document.getElementById('form-put');
+      formPut?.addEventListener('submit', () => {
+        const k = document.getElementById('put-key').value.trim();
+        const v = document.getElementById('put-val').value.trim();
+        if (!k) return;
+        const seqStage = document.getElementById('sequence-stage');
+        flyPacket(`${k}${v ? ':' + v : ''}`, formPut, seqStage, 'gold', () => {
+          seqStage.classList.remove('stage-pulse');
+          void seqStage.offsetWidth;
+          seqStage.classList.add('stage-pulse');
+        });
+      });
+
+      // 2. GET: Value flies out of matching node in LRU Chain to Lookup Result
+      const formGet = document.getElementById('form-get');
+      formGet?.addEventListener('submit', () => {
+        const k = document.getElementById('get-key').value.trim();
+        if (!k) return;
+        const nodes = Array.from(document.querySelectorAll('#lru-sequence .lru-node-box'));
+        const matchNode = nodes.find(n => n.textContent.includes(k)) || document.getElementById('sequence-stage');
+        flyPacket(k, matchNode, formGet, 'mint');
+      });
+
+      // 3. DELETE / EVICT: Node jumps into Dustbin and gets destroyed
+      function launchToDustbin(label, sourceEl) {
+        dustbin.classList.add('active');
+        flyPacket(label, sourceEl, dustbin, 'orange', () => {
+          dustbin.classList.add('chomp');
+          setTimeout(() => {
+            dustbin.classList.remove('chomp');
+            dustbin.classList.remove('active');
+          }, 550);
+        });
+      }
+
+      const formDel = document.getElementById('form-delete');
+      formDel?.addEventListener('submit', () => {
+        const k = document.getElementById('del-key').value.trim();
+        if (!k) return;
+        const nodes = Array.from(document.querySelectorAll('#lru-sequence .lru-node-box'));
+        const matchNode = nodes.find(n => n.textContent.includes(k)) || formDel;
+        launchToDustbin(k, matchNode);
+      });
+
+      document.getElementById('cache-tbody')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-row-del');
+        if (!btn) return;
+        const row = btn.closest('tr');
+        const keyText = row?.children[1]?.textContent?.trim() || 'item';
+        launchToDustbin(keyText, row || btn);
+      });
+
+      // Architecture modal
+      const modal = document.getElementById('arch-modal');
+      document.getElementById('btn-arch-modal')?.addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('close-arch-modal')?.addEventListener('click', () => modal.classList.add('hidden'));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+    })();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
